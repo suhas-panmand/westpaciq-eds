@@ -10,7 +10,9 @@ import {
   loadSections,
   loadCSS,
   buildBlock,
+  getMetadata,
 } from './aem.js';
+import { youtubeId } from './articles.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
   const innerTT = window.trustedTypes.createPolicy('tt-inner', {
@@ -74,6 +76,33 @@ function buildWidgetAutoBlocks(main) {
 }
 
 /**
+ * Turns standalone YouTube links (the only content of a paragraph) into youtube blocks.
+ * @param {Element} main The container element
+ */
+function buildYoutubeAutoBlocks(main) {
+  main.querySelectorAll('p > a[href]').forEach((link) => {
+    const p = link.parentElement;
+    if (p.textContent.trim() !== link.textContent.trim() || p.querySelectorAll('a').length !== 1) return;
+    if (link.closest('main > div > div[class]') || !youtubeId(link.href)) return;
+    p.replaceWith(buildBlock('youtube', { elems: [link.cloneNode(true)] }));
+  });
+}
+
+/**
+ * On article pages, wraps the h1 in an article-header block that adds
+ * breadcrumbs, tags, author and date from the page metadata.
+ * @param {Element} main The container element
+ */
+function buildArticleHeader(main) {
+  if (getMetadata('template').toLowerCase() !== 'article') return;
+  const h1 = main.querySelector('h1');
+  if (!h1 || h1.closest('.article-header')) return;
+  const placeholder = document.createElement('div');
+  h1.replaceWith(placeholder);
+  placeholder.replaceWith(buildBlock('article-header', { elems: [h1] }));
+}
+
+/**
  * Builds all synthetic blocks in a container element.
  * @param {Element} main The container element
  */
@@ -97,6 +126,8 @@ function buildAutoBlocks(main) {
       });
     }
     buildWidgetAutoBlocks(main);
+    buildYoutubeAutoBlocks(main);
+    buildArticleHeader(main);
   } catch (error) {
     // eslint-disable-next-line no-console
     console.error('Auto Blocking failed', error);

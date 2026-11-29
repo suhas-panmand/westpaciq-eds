@@ -3,5 +3,5 @@ Please always provide the [GitHub issue(s)](../issues) your PR is for, as well a
 Fix #<gh-issue-id>
 
 Test URLs:
-- Before: https://main--westpaciq-eds--suhas-panmand.aem.live/
-- After: https://<branch>--westpaciq-eds--suhas-panmand.aem.live/
+- Before: https://main--westpac-iq--westpac-iq-eds-program.aem.live/
+- After: https://<branch>--westpac-iq--westpac-iq-eds-program.aem.live/

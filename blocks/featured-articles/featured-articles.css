@@ -1,0 +1,292 @@
+.featured-articles {
+  --featured-articles-title-color: #1f1c4f;
+  --featured-articles-text-color: #575f65;
+  --featured-articles-accent: #da1710;
+  --featured-articles-border: #dedee3;
+
+  display: grid;
+  gap: 32px;
+  padding-top: 24px;
+  color: var(--featured-articles-text-color);
+}
+
+.featured-articles .featured-articles-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--featured-articles-border);
+  background-color: #fff;
+}
+
+.featured-articles .featured-articles-media {
+  position: relative;
+}
+
+.featured-articles .featured-articles-media a:not(.featured-articles-tag) {
+  display: block;
+}
+
+.featured-articles .featured-articles-media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.featured-articles .featured-articles-video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background-color: #000;
+}
+
+.featured-articles .featured-articles-video-play,
+.featured-articles .featured-articles-video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.featured-articles .featured-articles-video-play img {
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.featured-articles .featured-articles-video-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 68px;
+  height: 48px;
+  border-radius: 12px;
+  background-color: rgb(0 0 0 / 70%);
+  transform: translate(-50%, -50%);
+  transition: background-color 0.2s ease;
+}
+
+.featured-articles .featured-articles-video-icon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-style: solid;
+  border-width: 10px 0 10px 18px;
+  border-color: transparent transparent transparent #fff;
+  transform: translate(-35%, -50%);
+}
+
+.featured-articles .featured-articles-video-play:hover .featured-articles-video-icon,
+.featured-articles .featured-articles-video-play:focus-visible .featured-articles-video-icon {
+  background-color: var(--featured-articles-accent);
+}
+
+.featured-articles .featured-articles-video-play:focus-visible {
+  outline: 2px dotted #181b25;
+  outline-offset: 2px;
+}
+
+.featured-articles .featured-articles-tag {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 3px 10px;
+  border-radius: 0 3px 0 0;
+  background-color: var(--featured-articles-accent);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.featured-articles .featured-articles-media-empty {
+  padding: 20px 20px 0;
+}
+
+.featured-articles .featured-articles-media-empty .featured-articles-tag {
+  position: static;
+  display: inline-block;
+  border-radius: 3px;
+}
+
+.featured-articles .featured-articles-tag:hover,
+.featured-articles .featured-articles-tag:focus-visible {
+  background-color: #e55d58;
+  color: #fff;
+  text-decoration: none;
+}
+
+.featured-articles .featured-articles-body {
+  padding: 16px 20px 20px;
+}
+
+.featured-articles .featured-articles-title {
+  margin: 0;
+  font-size: var(--heading-font-size-s);
+  line-height: 1.25;
+}
+
+.featured-articles .featured-articles-card-feature .featured-articles-title {
+  font-size: var(--heading-font-size-l);
+}
+
+.featured-articles .featured-articles-title a:any-link {
+  color: var(--featured-articles-title-color);
+}
+
+.featured-articles .featured-articles-timeline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 0;
+  font-size: var(--body-font-size-xs);
+}
+
+.featured-articles .featured-articles-read-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.featured-articles .featured-articles-read-time .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.featured-articles .featured-articles-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.featured-articles .featured-articles-description {
+  margin: 12px 0 0;
+  font-size: var(--body-font-size-s);
+  line-height: 1.5;
+}
+
+.featured-articles .featured-articles-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.featured-articles .featured-articles-author p {
+  margin: 0;
+  font-size: var(--body-font-size-xs);
+  line-height: 1.4;
+}
+
+.featured-articles .featured-articles-author-name {
+  color: var(--featured-articles-title-color);
+}
+
+.featured-articles .featured-articles-author-title {
+  display: block;
+}
+
+.featured-articles .featured-articles-avatar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.featured-articles .featured-articles-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.featured-articles .featured-articles-avatar-initials {
+  background-color: var(--featured-articles-title-color);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* split: 60% feature, 40% supporting column */
+.featured-articles.split .featured-articles-supporting {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+
+@media (width >= 900px) {
+  /* default: each article spans the full width with image and details side by side */
+  .featured-articles:not(.split) .featured-articles-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .featured-articles:not(.split) .featured-articles-body {
+    padding: 24px 24px 24px 0;
+  }
+
+  .featured-articles:not(.split) .featured-articles-card:has(.featured-articles-media-empty) {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .featured-articles:not(.split) .featured-articles-media-empty {
+    padding: 24px 24px 0;
+  }
+
+  .featured-articles:not(.split) .featured-articles-media-empty + .featured-articles-body {
+    padding: 0 24px 24px;
+  }
+
+  .featured-articles.split {
+    grid-template-columns: 3fr 2fr;
+  }
+
+  .featured-articles.split.featured-articles-single {
+    grid-template-columns: 1fr;
+  }
+
+  /*
+   * size containment stops the 40% column from adding to the row height, so the feature
+   * article sets the height and the supporting cards share it, shrinking their media to fit
+   */
+  .featured-articles.split .featured-articles-supporting {
+    display: flex;
+    flex-direction: column;
+    contain: size;
+  }
+
+  .featured-articles.split .featured-articles-supporting .featured-articles-card {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .featured-articles.split .featured-articles-supporting .featured-articles-media:not(.featured-articles-media-empty) {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+
+  .featured-articles.split .featured-articles-supporting .featured-articles-media > a:not(.featured-articles-tag),
+  .featured-articles.split .featured-articles-supporting .featured-articles-media picture,
+  .featured-articles.split .featured-articles-supporting .featured-articles-video {
+    display: block;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+
+  .featured-articles.split .featured-articles-supporting .featured-articles-media img {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+}
