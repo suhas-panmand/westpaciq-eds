@@ -49,7 +49,7 @@ export function toIsoDate(date) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }
 
-function readTime(doc) {
+function computeReadTime(doc) {
   const authored = meta(doc, 'read-time');
   if (authored) return /^\d+$/.test(authored) ? `${authored} mins` : authored;
   const words = (doc.querySelector('main')?.textContent || '').split(/\s+/).filter(Boolean).length;
@@ -140,7 +140,7 @@ export function getArticleData(doc, url = window.location.href) {
     video: findVideo(doc),
     tags: parseTags(doc),
     published: parseDate(meta(doc, 'publication-date')),
-    readTime: readTime(doc),
+    readTime: computeReadTime(doc),
     author: meta(doc, 'author'),
     authorTitle: meta(doc, 'author-title'),
     authorImage: authorImage ? new URL(authorImage, url).href : '',
@@ -161,6 +161,70 @@ export async function fetchArticle(path) {
 
 export function tagUrl(tag) {
   return `/topic.${tag.toLowerCase()}`;
+}
+
+const INDEX_PAGE_SIZE = 500;
+const indexCache = new Map();
+
+/**
+ * Loads every row of a query index (or sheet), following offset/limit pagination.
+ * Results are cached per URL so several blocks on a page share one download.
+ */
+export function fetchIndex(url) {
+  if (!indexCache.has(url)) {
+    indexCache.set(url, (async () => {
+      const rows = [];
+      let offset = 0;
+      let total = Infinity;
+      while (offset < total) {
+        // pages depend on the previous page's total, so they are fetched in sequence
+        // eslint-disable-next-line no-await-in-loop
+        const resp = await fetch(`${url}?offset=${offset}&limit=${INDEX_PAGE_SIZE}`);
+        if (!resp.ok) break;
+        // eslint-disable-next-line no-await-in-loop
+        const json = await resp.json();
+        const data = json.data || [];
+        rows.push(...data);
+        total = json.total ?? rows.length;
+        offset += data.length;
+        if (!data.length) break;
+      }
+      return rows;
+    })().catch(() => []));
+  }
+  return indexCache.get(url);
+}
+
+function parseList(value) {
+  if (!value) return [];
+  if (Array.isArray(value)) return value;
+  try {
+    const parsed = JSON.parse(value);
+    if (Array.isArray(parsed)) return parsed;
+  } catch (e) { /* plain comma separated text */ }
+  return String(value).split(',');
+}
+
+/**
+ * Maps a query-index row to the same shape as getArticleData.
+ */
+export function fromIndexRow(row) {
+  const image = row.image && !row.image.includes('default-meta-image') ? { src: row.image, alt: '' } : null;
+  const readTimeValue = (row.readTime || '').trim();
+  return {
+    path: row.path,
+    title: row.title || '',
+    description: row.description || '',
+    image,
+    video: youtubeId(row.video || ''),
+    tags: parseList(row.tags).map((t) => String(t).trim().replace(/^#/, '')).filter(Boolean),
+    published: parseDate(row.publicationDate || ''),
+    readTime: /^\d+$/.test(readTimeValue) ? `${readTimeValue} mins` : readTimeValue,
+    author: row.author || '',
+    authorTitle: row.authorTitle || '',
+    authorImage: row.authorImage || '',
+    lastModified: Number(row.lastModified) || 0,
+  };
 }
 
 /**
@@ -186,4 +250,78 @@ export function buildAvatar(name, imageSrc, className) {
     .slice(0, 2)
     .toUpperCase();
   return el('span', { class: `${className} ${className}-initials`, 'aria-hidden': 'true' }, initials);
+}
+
+/**
+ * Builds an article teaser card. Class names are prefixed so each block keeps its own styles.
+ * @param {object} article data from getArticleData or an index row (see fromIndexRow)
+ * @param {object} options
+ * @param {string} options.prefix block class prefix, e.g. "featured-articles"
+ * @param {boolean} [options.feature] large card: bigger image breakpoints and a feature class
+ * @param {boolean} [options.description] show the description
+ * @param {boolean} [options.eager] load the image eagerly (LCP candidates)
+ */
+export function buildArticleCard(article, {
+  prefix, feature = false, description: showDescription = true, eager = false,
+}) {
+  const {
+    path, title, description, image, video, tags, published, readTime,
+    author, authorTitle, authorImage,
+  } = article;
+  const c = (name) => `${prefix}-${name}`;
+  const card = el('article', { class: `${c('card')}${feature ? ` ${c('card-feature')}` : ''}` });
+
+  const tag = tags[0] && el('a', { class: c('tag'), href: tagUrl(tags[0]) }, `#${tags[0]}`);
+  const hasMedia = Boolean(video || image);
+  if (hasMedia || tag) {
+    const media = el('div', { class: `${c('media')}${hasMedia ? '' : ` ${c('media-empty')}`}` });
+    if (video) {
+      media.append(buildYoutube(video, title, c('video')));
+    } else if (image) {
+      const breakpoints = feature
+        ? [{ media: '(min-width: 900px)', width: '1200' }, { width: '750' }]
+        : [{ width: '750' }];
+      media.append(el('a', { href: path, tabindex: '-1', 'aria-hidden': 'true' }, buildImage(image, eager, breakpoints)));
+    }
+    if (tag) media.append(tag);
+    card.append(media);
+  }
+
+  const body = el('div', { class: c('body') });
+  body.append(el('h2', { class: c('title') }, el('a', { href: path }, title)));
+
+  const timeline = el('p', { class: c('timeline') });
+  if (published) {
+    timeline.append(el('time', { datetime: toIsoDate(published.date) }, formatDate(published.date)));
+  }
+  if (readTime) {
+    if (published) timeline.append(el('span', { class: c('dot'), 'aria-hidden': 'true' }, '•'));
+    timeline.append(el(
+      'span',
+      { class: c('read-time') },
+      el('span', { class: 'icon icon-clock' }),
+      el('span', { class: c('sr-only') }, 'Read time: '),
+      readTime,
+    ));
+  }
+  if (timeline.children.length) body.append(timeline);
+
+  if (description && showDescription) body.append(el('p', { class: c('description') }, description));
+
+  if (author) {
+    body.append(el(
+      'div',
+      { class: c('author') },
+      buildAvatar(author, authorImage, c('avatar')),
+      el(
+        'p',
+        {},
+        'By ',
+        el('strong', { class: c('author-name') }, author),
+        authorTitle && el('span', { class: c('author-title') }, authorTitle),
+      ),
+    ));
+  }
+  card.append(body);
+  return card;
 }

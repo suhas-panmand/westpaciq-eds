@@ -122,6 +122,8 @@ function buildTools(section, brandHref) {
       const label = el('span', { class: 'nav-action-label' });
       [...a.childNodes].forEach((n) => { if (!n.classList?.contains('icon')) label.append(n); });
       a.append(label);
+      // keeps the same id as the live site so analytics and the sign-in dialog can find it
+      if (/^sign in$/i.test(label.textContent.trim())) a.id = 'btnSignIn';
       actions.append(el('li', {}, a));
       return;
     }
@@ -208,6 +210,15 @@ export default async function decorate(block) {
   isDesktop.addEventListener('change', () => {
     toggleMenu(nav, false);
     closeDropdowns(nav);
+  });
+
+  const signInButton = nav.querySelector('#btnSignIn');
+  signInButton?.setAttribute('aria-haspopup', 'dialog');
+  signInButton?.addEventListener('click', async (e) => {
+    e.preventDefault();
+    toggleMenu(nav, false);
+    const { default: openSignIn } = await import('../../scripts/sign-in.js');
+    openSignIn({ trigger: signInButton });
   });
 
   block.textContent = '';
