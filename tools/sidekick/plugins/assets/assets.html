@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assets</title>
+  <link rel="stylesheet" href="./assets.css">
+</head>
+<body>
+  <main class="assets-plugin">
+    <header class="assets-toolbar">
+      <label class="search-field" for="asset-search">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m21 21-4.35-4.35m1.35-5.65a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
+        <input id="asset-search" type="search" placeholder="Search assets" autocomplete="off">
+      </label>
+      <span id="asset-count" class="asset-count">0 assets</span>
+    </header>
+
+    <div id="assets-status" class="assets-status" role="status">Loading assets...</div>
+
+    <div id="assets-scroll" class="assets-scroll" aria-label="Asset library">
+      <div id="assets-canvas" class="assets-canvas">
+        <div id="assets-grid" class="assets-grid"></div>
+      </div>
+    </div>
+
+    <div id="assets-toast" class="assets-toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <script type="module" src="./assets.js"></script>
+</body>
+</html>
