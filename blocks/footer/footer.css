@@ -1,20 +1,128 @@
 footer {
-  background-color: var(--light-color);
-  font-size: var(--body-font-size-xs);
+  background-color: #fff;
+  color: #181b25;
+  font-family: -apple-system, blinkmacsystemfont, 'Segoe UI', roboto, oxygen, ubuntu, cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  font-size: 16px;
+  line-height: 24px;
 }
 
-footer .footer > div {
-  margin: auto;
-  max-width: 1200px;
-  padding: 40px 24px 24px;
+footer .footer-content {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 12px 60px;
 }
 
-footer .footer p {
+footer .footer-content ul {
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-@media (width >= 900px) {
-  footer .footer > div {
-    padding: 40px 32px 24px;
+/* link columns */
+footer .footer-links {
+  padding-top: 30px;
+}
+
+footer .footer-links li {
+  position: relative;
+  margin-bottom: 6px;
+  padding-left: 15px;
+}
+
+footer .footer-links li::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border: solid #da1710;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+
+footer .footer-links a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* social icons and logo */
+footer .footer-brand {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 24px;
+  margin-top: 30px;
+  border-top: 1px solid #dedee1;
+  padding-top: 24px;
+}
+
+footer .footer-social {
+  display: flex;
+  gap: 12px;
+}
+
+footer .footer-social a,
+footer .footer-logo a {
+  display: block;
+}
+
+footer .footer-social img {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+footer .footer-logo img {
+  display: block;
+  width: 69px;
+  height: 28px;
+}
+
+/* legal copy */
+footer .footer-legal {
+  padding-top: 36px;
+  color: #595767;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+footer .footer-legal p {
+  margin: 12px 0;
+}
+
+footer .footer-legal a {
+  color: inherit;
+}
+
+footer .footer-links a:hover,
+footer .footer-links a:focus {
+  text-decoration: underline;
+}
+
+@media (width >= 768px) {
+  footer .footer-content {
+    padding: 0 5% 60px;
+  }
+
+  footer .footer-links {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin: 0 -12px;
+    padding-top: 60px;
+  }
+
+  footer .footer-links ul {
+    padding: 0 12px;
+    border-right: 1px solid #dedee1;
+  }
+
+  footer .footer-links ul:last-child {
+    border-right: 0;
+  }
+
+  footer .footer-brand {
+    flex-direction: row;
+    justify-content: space-between;
   }
 }

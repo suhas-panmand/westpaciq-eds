@@ -1,0 +1,68 @@
+.tags {
+  font-family: -apple-system, blinkmacsystemfont, 'Segoe UI', roboto, oxygen, ubuntu, cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+}
+
+.tags .tags-title {
+  margin: 18px 0 0;
+  color: #1f1c4f;
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 26.4px;
+}
+
+.tags .tags-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 12px 0 0;
+  list-style: none;
+}
+
+.tags .tags-tag,
+.tags .tags-more-button {
+  display: block;
+  box-sizing: border-box;
+  margin: 0;
+  border: 1px solid #da1710;
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.tags .tags-tag {
+  padding: 3px 10px;
+  background-color: #da1710;
+  color: #fff;
+  line-height: 19.6px;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.tags .tags-tag:hover,
+.tags .tags-tag:focus-visible {
+  border-color: #e55d58;
+  background-color: #e55d58;
+  color: #fff;
+  text-decoration: none;
+}
+
+.tags .tags-more-button {
+  padding: 3px 9px 4px;
+  background-color: #fff;
+  color: #181b25;
+  line-height: 21px;
+  cursor: pointer;
+}
+
+.tags .tags-more-button:hover {
+  background-color: #f9f9fb;
+}
+
+.tags .tags-tag:focus-visible,
+.tags .tags-more-button:focus-visible {
+  outline: 2px dotted #181b25;
+  outline-offset: 2px;
+}

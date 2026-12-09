@@ -1,34 +1,45 @@
-# Your Project's Title...
-Your project's description...
+# Westpac EDS Authoring POC
 
-## Environments
-- Preview: https://main--westpaciq-eds--suhas-panmand.aem.page/
-- Live: https://main--westpaciq-eds--suhas-panmand.aem.live/
+Proof of concept comparing DA.Live and SharePoint document authoring for Adobe
+AEM Edge Delivery Services (EDS).
 
-## Documentation
+## Scope
 
-Before using the aem-boilerplate, we recommend you to go through the documentation on https://www.aem.live/docs/ and more specifically:
-1. [Developer Tutorial](https://www.aem.live/developer/tutorial)
-2. [The Anatomy of a Project](https://www.aem.live/developer/anatomy-of-a-project)
-3. [Web Performance](https://www.aem.live/developer/keeping-it-100)
-4. [Markup, Sections, Blocks, and Auto Blocking](https://www.aem.live/developer/markup-sections-blocks)
+- Provision authoring access and configure each content source.
+- Author comparable foundation pages with headings, text, images, links/CTAs,
+  sections, metadata, and the same sample EDS block.
+- Validate authoring, preview, publication, updates, and republication.
+- Document configuration, permissions, operational ownership, and author workflows.
 
-## Installation
+## Workstreams
 
-```sh
-npm i
-```
+| Workstream | Jira stories |
+| --- | --- |
+| DA.Live access, configuration, sample page, and lifecycle | [WUP-10397](https://jira.srv.westpac.com.au/browse/WUP-10397), [WUP-10398](https://jira.srv.westpac.com.au/browse/WUP-10398), [WUP-10399](https://jira.srv.westpac.com.au/browse/WUP-10399), [WUP-10400](https://jira.srv.westpac.com.au/browse/WUP-10400) |
+| SharePoint technical account and content location | [WUP-10401](https://jira.srv.westpac.com.au/browse/WUP-10401), [WUP-10402](https://jira.srv.westpac.com.au/browse/WUP-10402) |
+| SharePoint EDS integration and Sidekick | [WUP-10403](https://jira.srv.westpac.com.au/browse/WUP-10403), [WUP-10404](https://jira.srv.westpac.com.au/browse/WUP-10404) |
+| SharePoint sample page and lifecycle | [WUP-10405](https://jira.srv.westpac.com.au/browse/WUP-10405), [WUP-10406](https://jira.srv.westpac.com.au/browse/WUP-10406) |
 
-## Linting
+## Branches
 
-```sh
-npm run lint
-```
+- `main`: baseline and reviewed changes.
+- `develop`: integration branch for POC implementation.
+- Create feature branches from `develop` and submit pull requests.
 
-## Local development
+## Setup prerequisites
 
-1. Create a new repository based on the `aem-boilerplate` template
-1. Add the [AEM Code Sync GitHub App](https://github.com/apps/aem-code-sync) to the repository
-1. Install the [AEM CLI](https://github.com/adobe/helix-cli): `npm install -g @adobe/aem-cli`
-1. Start AEM Proxy: `aem up` (opens your browser at `http://localhost:3000`)
-1. Open the `westpaciq-eds` directory in your favorite IDE and start coding :)
+1. Confirm EDS project ownership, repository integration, and configuration access.
+2. Agree separate content-source/site configurations for the two authoring paths;
+   do not assume Git branches isolate content sources.
+3. Provision DA.Live access and the SharePoint technical identity, site/library,
+   author permissions, and required integration consent.
+4. Arrange AEM Sidekick availability for SharePoint authors.
+5. Agree the shared sample block and page content for a consistent comparison.
+6. Record preview/live URLs and configuration references once provisioned.
+
+## Current status
+
+Repository bootstrap only. No EDS runtime, authoring integration, content-source
+configuration, or deployment has been provisioned by this initial commit.
+
+Do not commit credentials, tokens, cookies, or confidential customer content.

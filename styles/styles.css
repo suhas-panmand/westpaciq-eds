@@ -13,6 +13,7 @@
 :root {
   /* colors */
   --background-color: white;
+  --background-color-test: #f4f4f4;
   --light-color: #f8f8f8;
   --dark-color: #505050;
   --text-color: #131313;
@@ -36,8 +37,18 @@
   --heading-font-size-s: 24px;
   --heading-font-size-xs: 22px;
 
-  /* nav height */
-  --nav-height: 64px;
+  /* Footer */
+  --footer-top-border-color: #da1710;
+
+  /* nav height: logo bar + red action bar */
+  --nav-height: 126px;
+}
+
+@media (width >= 768px) {
+  :root {
+    /* nav height: red menu bar + logo bar */
+    --nav-height: 120px;
+  }
 }
 
 /* fallback fonts */
@@ -96,6 +107,15 @@ footer .footer {
 header .header[data-block-status="loaded"],
 footer .footer[data-block-status="loaded"] {
   visibility: visible;
+}
+
+.footer{
+  border-top: 12px solid var(--footer-top-border-color);
+}
+
+.footer ul li{
+  display: grid;
+  grid-template-columns: 2fr;
 }
 
 h1,
