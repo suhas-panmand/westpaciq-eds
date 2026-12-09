@@ -1,6 +1,33 @@
 import { decorate as decorateBlocks } from
   'https://tools.aem.live/tools/sidekick/library/plugins/blocks/blocks.js';
 
+function flattenTemplateRoots(container) {
+  const blockList = container.querySelector('block-list');
+  const root = blockList?.shadowRoot;
+  const sideNav = root?.querySelector('sp-sidenav');
+
+  if (!sideNav) {
+    return;
+  }
+
+  const templatesParent = [...sideNav.querySelectorAll(':scope > sp-sidenav-item')]
+    .find(item => item.getAttribute('label') === 'Templates');
+
+  if (!templatesParent) {
+    return;
+  }
+
+  const templateItems = [...templatesParent.querySelectorAll(':scope > sp-sidenav-item')];
+
+  templateItems.forEach((templateItem) => {
+    templateItem.removeAttribute('aria-hidden');
+    templateItem.removeAttribute('expanded');
+    sideNav.append(templateItem);
+  });
+
+  templatesParent.remove();
+}
+
 /**
  * Normalize template library rows before passing them to the blocks plugin.
  *
@@ -24,6 +51,10 @@ export async function decorate(container, data, searchTerm, context) {
   });
 
   await decorateBlocks(container, normalizedData, searchTerm, context);
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => flattenTemplateRoots(container));
+  });
 }
 
 export default {
