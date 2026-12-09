@@ -25,7 +25,7 @@ function escapeHtml(value) {
 }
 
 function getAssetUrl(asset) {
-  const path = asset.path || '';
+  const path = (asset.path || '').replaceAll('_', '-');
   if (/^https?:\/\//i.test(path)) return path;
   return new URL(path.startsWith('/') ? path : `/${path}`, window.location.origin).href;
 }
