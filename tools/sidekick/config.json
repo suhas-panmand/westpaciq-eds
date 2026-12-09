@@ -2,6 +2,12 @@
     "project": "westpaciq-eds",
     "plugins":[
         {
+            "id": "library",
+            "title": "Library",
+            "environments":["edit"],
+            "url":"/tools/sidekick/library.html"
+        },
+        {
             "id": "widgets",
             "title": "Widgets",
             "isContainer": true,
@@ -14,7 +20,7 @@
             "environments":["edit"],
             "url":"/tools/sidekick/library.html",
             "isPalette": true,
-            "paletteRect": "top: 55px; right: 16px; width: 420px; height: calc(100vh - 75px);"
+            "paletteRect": "top: 55px; right: 16px; width: 750px; height: calc(100vh - 55px);"
         }
     ]
 }
