@@ -1,4 +1,5 @@
 {
+    "project": "westpaciq-eds",
     "plugins":[
         {
             "id": "widgets",
