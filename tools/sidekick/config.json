@@ -1,0 +1,19 @@
+{
+    "plugins":[
+        {
+            "id": "widgets",
+            "title": "Widgets",
+            "isContainer": true,
+            "environments":["edit"]
+        },
+        {
+            "id": "widget-library",
+            "containerId": "widgets",
+            "title": "Library",
+            "environments":["edit"],
+            "url":"/tools/sidekick/library.html",
+            "isPalette": true,
+            "paletteRect": "top: 55px; right: 16px; width: 420px; height: calc(100vh - 75px);"
+        }
+    ]
+}
